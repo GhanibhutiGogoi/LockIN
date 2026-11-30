@@ -2,8 +2,8 @@
 
 **Course:** AIAA 3800 — Human-Centered Artificial Intelligence (HKUST Guangzhou)  
 **Team:** Tseng Yenchi · Ghanibhuti Gogoi · Jiaqi Li · Yingwen Peng  
-**Deck:** `LockIn_AIAA3800_Presentation.pptx` (10 slides, with subtitled `LockIn_Demo_Highlight.mp4` embedded on Slide 5)  
-**Target Duration:** **~7 min 51 sec** presentation (hard stop at **8:00**) + **2:00 Q&A** = **10:00 total**
+**Deck:** `LockIn_AIAA3800_Presentation.pptx` (9 slides, with subtitled `LockIn_Demo_Highlight.mp4` embedded on Slide 5)  
+**Target Duration:** **~7 min 44 sec** presentation (hard stop at **8:00**) + **2:00 Q&A** = **10:00 total**
 
 ## Timing & Handoff Overview
 
@@ -14,18 +14,17 @@
 | 3 | Research gap & contributions | **Tseng Yenchi** | 0:55 – 1:30 (~35s) | ~59 words (~25s) |
 | 4 | Method overview | **Ghanibhuti Gogoi** | 1:30 – 2:20 (~50s) | ~146 words (~63s) |
 | 5 | Live system demo | **Ghanibhuti Gogoi** | 2:20 – 4:00 (~9s spoken + 1:31 subtitled video) | ~29 words + 1:31 subtitled video |
-| 6 | Key technical idea | **Jiaqi Li** | 4:00 – 5:05 (~65s) | ~161 words (~69s) |
+| 6 | Key technical idea | **Jiaqi Li** | 4:00 – 5:05 (~65s) | ~115 words (~49s) |
 | 7 | Evidence design | **Jiaqi Li** | 5:05 – 5:35 (~30s) | ~74 words (~32s) |
 | 8 | Results: evidence, not a scoreboard | **Yingwen Peng** | 5:35 – 6:20 (~45s) | ~101 words (~43s) |
-| 9 | Critical analysis | **Yingwen Peng** | 6:20 – 7:00 (~40s) | ~92 words (~39s) |
-| 10 | Three takeaways | **Yingwen Peng** | 7:00 – 7:25 (~25s)  |  7:25 – 10:00 Q&A (2+ min) | ~63 words (~27s) |
+| 9 | Conclusion & future work | **Yingwen Peng** | 6:20 – 7:30 (~70s)  |  7:30 – 10:00 Q&A (2+ min) | ~184 words (~79s) |
 
 **Per-Speaker Summary (at ~140 words/min):**
 - **Tseng Yenchi:** 193 spoken words (~1.38 min)
 - **Ghanibhuti Gogoi:** 175 spoken words (~1.25 min + 1:31 subtitled demo video)
-- **Jiaqi Li:** 235 spoken words (~1.68 min)
-- **Yingwen Peng:** 256 spoken words (~1.83 min)
-- **Total Talk Runtime:** 859 spoken words (~6.14 min) + 1:31 video + ~12s handoffs ≈ **7.86 minutes** (leaving **2:00+ for Q&A**)
+- **Jiaqi Li:** 189 spoken words (~1.35 min)
+- **Yingwen Peng:** 285 spoken words (~2.04 min)
+- **Total Talk Runtime:** 842 spoken words (~6.01 min) + 1:31 video + ~12s handoffs ≈ **7.73 minutes** (leaving **2:00+ for Q&A**)
 
 ---
 
@@ -101,15 +100,13 @@ Next, Jiaqi will explain the two core mechanisms keeping this reliable and learn
 ## Slide 6: Key technical idea
 **Speaker:** Jiaqi Li  |  **Timing:** 4:00 – 5:05 (~65s)
 
-[SPEAKER 3: Jiaqi Li | ~60 seconds]
+[SPEAKER 3: Jiaqi Li | ~55 seconds]
 
 Thanks Ghani! Two technical ideas make LockIn trustworthy.
 
-First, on the left, is dual-signal verification. Because webcam gaze alone is noisy, we fit a quick 9-point affine calibration to learn your personal head-and-iris range, plus a 1.5-second eye-closure check.
+First, dual-signal verification. Because webcam gaze alone is noisy, we fit a 9-point median-7 affine calibration to learn a personal 6D head-and-iris envelope, plus a 1.5-second eye-closure check. Signal 2 pairs PaddleOCR with local Qwen3 4B on active screen text—ignoring inactive tabs. Both feed a 30-second sustained-dwell gate: looking back cancels a rescue in one second, and missing frames pause the timer instead of guessing.
 
-For on-screen distractions, we use two clear steps: PaddleOCR reads the visible text directly off your shared screen—filtering out menus and inactive browser tabs—and then a lightweight local language model, Qwen3 4B, compares that text against your study goal to decide if the page is actually relevant or off-topic, like that novel. Both signals feed a 30-second dwell gate: looking back cancels a rescue in one second, and missing frames pause the timer instead of guessing.
-
-Second, on the right, is learning-aligned adaptation. Our reward gives zero credit for clip watch time—only post-clip slide focus plus quiz accuracy, minus clip length. And EmbeddingGemma 2 recalls effective styles across decks, matching Bioenergetics to Cellular Respiration at 0.749 while filtering French grammar at 0.451.
+Second, learning-aligned adaptation. Our reward gives zero credit for clip watch time—only post-clip slide focus plus quiz accuracy, minus clip length. And EmbeddingGemma 2 recalls effective styles across decks, matching Bioenergetics to Cellular Respiration at 0.749 while filtering French grammar at 0.451.
 
 ---
 
@@ -143,34 +140,19 @@ Users praised the videos for refocusing, while P5 flagged occasional gaze errors
 
 ---
 
-## Slide 9: Critical analysis
-**Speaker:** Yingwen Peng  |  **Timing:** 6:20 – 7:00 (~40s)
+## Slide 9: Conclusion & future work
+**Speaker:** Yingwen Peng  |  **Timing:** 6:20 – 7:30 (~70s)  |  7:30 – 10:00 Q&A (2+ min)
 
-[SPEAKER 4: Yingwen Peng | ~40 seconds]
+[SPEAKER 4: Yingwen Peng | ~55 seconds]
 
-Through a Human-Centered AI lens: our strength is re-engaging learners with minimal disruption while keeping webcam frames strictly on-device.
+To wrap up with our key conclusions, honest limitations, and next steps:
 
-Key limitations: webcam gaze stays sensitive to posture shifts and glasses glare, and browser tabs can't force OS-level focus—true snap-back needs Electron.
+First, LockIn shows that you don't need to lock students out of their devices to keep them focused. By pairing local dual-signal sensing with grounded short-form recaps, our early study hit 4.43 for helping users return to their task with just 1.50 for flow disruption—all while keeping raw webcam frames strictly on-device and rewarding post-clip focus instead of watch time.
 
-Two risks stand out: full-screen sharing can expose personal chat popups, so we need app allowlists and chat redaction; and playful clips could reward drift unless cooldowns, quizzes, and focus-only rewards stay strict.
+At the same time, we saw clear limitations and human-centered risks: webcam gaze still struggles with posture shifts and glasses glare, browser tabs can't force OS-level focus above other apps, and full-screen sharing can accidentally expose personal chat popups—just like Participant 1 flagged. Playful clips also require strict cooldowns and quizzes so they never reward drifting.
 
-Next step: a four-week controlled trial against a plain reminder measuring delayed recall and fewer rescues over time.
+So our future work focuses on three concrete steps: a four-week controlled trial against a plain reminder to measure delayed recall and fewer rescues over time, an Electron desktop shell with per-app allowlists and automatic chat redaction, and safe sensitive-topic plain mode.
 
----
-
-## Slide 10: Three takeaways
-**Speaker:** Yingwen Peng  |  **Timing:** 7:00 – 7:25 (~25s)  |  7:25 – 10:00 Q&A (2+ min)
-
-[SPEAKER 4: Yingwen Peng | ~25 seconds]
-
-Three quick takeaways:
-
-First, solo study breaks down when focus slips—LockIn meets you right there with your own slides.
-
-Second, local dual-signal sensing plus learning-aligned micro-recaps turns distractions into retrieval practice.
-
-Third, early results are promising—4.43 for refocusing, 1.50 for disruption—and guide our next priorities: gaze robustness, chat privacy, and longitudinal recall trials.
-
-Thank you! We now have two minutes for your questions.
+Thank you so much! All four of us would love to take your questions.
 
 ---
